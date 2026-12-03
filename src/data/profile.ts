@@ -17,25 +17,24 @@ export type Profile = {
 // TODO: 실제 정보와 링크로 바꿔 주세요.
 export const profile: Profile = {
   name: "정재훈",
-  bio: "긍정적 에너지 넘쳐요 ~",
+  bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심 많아요",
+  avatarUrl: "/profile.jpg",
   links: [
     {
       id: "github",
-      title: "GitHub",
-      url: "https://github.com/",
-      description: "작업 중인 프로젝트",
-    },
-    {
-      id: "linkedin",
-      title: "LinkedIn",
-      url: "https://www.linkedin.com/",
-      description: "경력 · 이력",
+      title: "📁 깃허브",
+      url: "https://github.com/coevol",
     },
     {
       id: "blog",
-      title: "Blog",
-      url: "https://example.com/",
-      description: "개발 · 생각 정리",
+      title: "✍️ 블로그",
+      url: "https://coevol.tistory.com",
+    },
+    {
+      id: "email",
+      title: "📩 이메일",
+      // mailto: 를 붙여야 클릭 시 메일 앱이 열립니다.
+      url: "mailto:mockingbird0@naver.com",
     },
   ],
 };

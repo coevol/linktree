@@ -17,7 +17,7 @@ export default function Home() {
           avatarUrl={profile.avatarUrl}
         />
 
-        <nav aria-label="링크 목록" className="mt-10 w-full">
+        <nav aria-label="링크 목록" className="mt-10 w-full max-w-xs">
           <ul className="flex flex-col gap-4">
             {profile.links.map((link) => (
               <li key={link.id}>
