@@ -7,16 +7,20 @@ export async function POST(_req: NextRequest, ctx: RouteContext<"/api/clicks/[id
   const { id } = await ctx.params;
 
   // profile.ts 에 등록된 링크만 집계해서, 아무 ID 로나 DB 에 문서가 쌓이지 않게 합니다.
-  if (!profile.links.some((link) => link.id === id)) {
+  const link = profile.links.find((item) => item.id === id);
+  if (!link) {
     return Response.json({ error: "알 수 없는 링크입니다." }, { status: 404 });
   }
 
   try {
     const clicks = await getClicksCollection();
     // 문서가 없으면 새로 만들고(upsert), 있으면 count 를 1 올립니다. 동시에 눌려도 안전합니다.
+    // href 에는 클릭한 카드의 주소를 기록합니다. 주소가 바뀌면 다음 클릭 때 새 주소로 갱신됩니다.
+    // $inc 대신 파이프라인 $set 을 쓰는 이유: 새 문서도 _id, href, count 순서로 저장되게 하려고.
+    // ($set + $inc 로 upsert 하면 MongoDB 가 새 키를 알파벳순으로 넣어 count 가 href 앞에 옵니다.)
     const doc = await clicks.findOneAndUpdate(
       { _id: id },
-      { $inc: { count: 1 } },
+      [{ $set: { href: link.url, count: { $add: [{ $ifNull: ["$count", 0] }, 1] } } }],
       { upsert: true, returnDocument: "after" },
     );
     return Response.json({ id, count: doc?.count ?? 1 });

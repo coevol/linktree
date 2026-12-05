@@ -1,8 +1,17 @@
 import "server-only";
 import { MongoClient, type Collection } from "mongodb";
 
-/** 링크 하나의 클릭 수 문서: _id 에 링크 ID(예: "github")를 씁니다. */
-export type ClickDoc = { _id: string; count: number };
+/**
+ * 링크 하나의 클릭 수 문서.
+ * 예: { _id: "github", href: "https://github.com/coevol", count: 5 }
+ */
+export type ClickDoc = {
+  /** 링크 ID (profile.ts 의 id) */
+  _id: string;
+  /** 클릭한 링크 카드의 주소 */
+  href: string;
+  count: number;
+};
 
 const DB_NAME = "linktree";
 const COLLECTION_NAME = "clicks";
